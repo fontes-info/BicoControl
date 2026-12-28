@@ -85,6 +85,21 @@ export const parseData = (text: string): AppData | null => {
   }
 };
 
+/**
+ * Importar substitui tudo, então exige o arquivo completo. A leitura do aparelho
+ * é mais tolerante, para aproveitar o que ainda for válido.
+ */
+export const parseBackup = (text: string): AppData | null => {
+  try {
+    const raw: unknown = JSON.parse(text);
+    const complete =
+      isObject(raw) && isObject(raw.days) && isObject(raw.paid) && isObject(raw.values);
+    return complete ? sanitizeData(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
 const read = (key: string) => {
   try {
     return localStorage.getItem(key);

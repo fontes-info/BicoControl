@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "preview": "npx serve out",
+    "preview": "serve out",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
   },
@@ -23,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "serve": "^14.2.8",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

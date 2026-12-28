@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { nDays, plural } from "@/lib/text";
-import { parseData } from "@/state/storage";
+import { parseBackup } from "@/state/storage";
 import { useStore } from "@/state/store";
 import type { AppData } from "@/state/types";
 import { Sheet } from "./Sheet";
@@ -28,7 +28,7 @@ export function BackupSheet() {
   };
 
   const readFile = async (file: File) => {
-    const data = parseData(await file.text().catch(() => ""));
+    const data = parseBackup(await file.text().catch(() => ""));
     setPending(data);
     if (!data) notify("Este arquivo não é um backup válido");
   };

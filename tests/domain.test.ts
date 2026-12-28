@@ -4,7 +4,7 @@ import { parseMoney } from "@/lib/money";
 import { buildReport } from "@/lib/report";
 import { reducer, type Action } from "@/state/reducer";
 import { entryCents, listEntries, summarize } from "@/state/selectors";
-import { sanitizeData } from "@/state/storage";
+import { parseBackup, sanitizeData } from "@/state/storage";
 import { defaultUi, emptyData, type State } from "@/state/types";
 
 const start = (): State => ({
@@ -190,6 +190,14 @@ describe("validação dos dados salvos", () => {
       paid: { [D4]: ["a"] },
       values: { [D4]: { a: 10.13 } },
     });
+  });
+
+  it("recusa backup incompleto", () => {
+    const full = { version: 1, companies: [], days: {}, paid: {}, values: {} };
+    expect(parseBackup(JSON.stringify(full))).toEqual(full);
+    for (const key of ["companies", "days", "paid", "values"])
+      expect(parseBackup(JSON.stringify({ ...full, [key]: undefined }))).toBeNull();
+    expect(parseBackup('{"version":1,"companies":[')).toBeNull();
   });
 
   it("ida e volta do backup é idêntica", () => {
