@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  --bg: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #18212b;
+  --muted: #5d6b78;
+  --line: #d9ded8;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --soft: #e4ecf9;
+  --danger: #b3261e;
+  --danger-ink: #ffffff;
+  --paid: #1e9e6a;
+  /* Verde mais escuro para fundo com texto branco (contraste AA). */
+  --paid-strong: #167a51;
+
+  --font-title: "Archivo Variable", system-ui, sans-serif;
+  --font-body: "Public Sans Variable", system-ui, sans-serif;
+
+  --r-cell: 10px;
+  --r-card: 14px;
+  --r-sheet: 22px;
+  --gutter: 16px;
+  --touch: 44px;
+  --tabbar-h: 60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1519;
+    --surface: #182027;
+    --ink: #e8edf1;
+    --muted: #97a5b1;
+    --line: #2b3640;
+    --accent: #6ea2ff;
+    --accent-ink: #0b1626;
+    --soft: #1c2b44;
+    --danger: #ff8a80;
+    --danger-ink: #2a0906;
+  }
+}
