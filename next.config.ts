@@ -1,19 +1,10 @@
 import type { NextConfig } from "next";
 
+// Site 100% estático: `next build` gera a pasta `out/`, que a Vercel publica direto.
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
   experimental: {
     agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 

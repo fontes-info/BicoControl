@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BicoControl
 
-## Getting Started
+Contador de diárias para quem trabalha por dia em várias empresas: marca os dias num calendário,
+soma quanto há a receber e controla o que já foi pago.
 
-First, run the development server:
+Next.js (App Router) com exportação estática. Não há backend: os dados ficam no `localStorage` do
+aparelho, com backup manual em `.json`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Comandos
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Gera o site estático em `out/` |
+| `npm run preview` | Serve a pasta `out/` localmente |
+| `npm test` | Testes das regras de negócio |
+| `npm run lint` / `npm run typecheck` | Verificações de código |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Na Vercel, use o preset **Next.js** com as opções padrão. Não precisa de variáveis de ambiente.
 
-## Learn More
+## Organização
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/`: layout, página única, manifest e ícones.
+- `components/`: interface. O app só é montado no navegador (`AppLoader`).
+- `state/`: tipos, reducer, seletores, validação e gravação no `localStorage`.
+- `lib/`: datas, dinheiro (em centavos inteiros), relatório e paleta.
+- `styles/`: tokens e CSS.
+- `public/sw.js`: service worker para uso offline.
